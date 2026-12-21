@@ -1,0 +1,685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coach Rise — Concept B: Experimental Motion Graphics</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=DM+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ink-950: #060D14;
+      --ink-900: #09121C;
+      --ink-800: #101D2C;
+      --ink-700: #1E2F42;
+      --paper-50: #F6F7F5;
+      --paper-0: #FFFFFF;
+      --stone-200: #E2E5E0;
+      --text-dark: #0C1622;
+      --text-muted-dark: #4A5868;
+      --text-light: #F4F7FA;
+      --text-muted-light: #94A3B8;
+      --cobalt-600: #1D4ED8;
+      --cobalt-500: #3B82F6;
+      --cobalt-400: #60A5FA;
+      --font-display: 'Bricolage Grotesque', ui-sans-serif, system-ui, sans-serif;
+      --font-sans: 'DM Sans', ui-sans-serif, system-ui, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+      --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+      --px: 0px;
+      --py: 0px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--ink-900);
+      color: var(--text-light);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: clip;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      height: 76px;
+      border-bottom: 1px solid rgba(30, 47, 66, 0.85);
+      background: rgba(9, 18, 28, 0.94);
+      backdrop-filter: blur(8px);
+    }
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    @media (min-width: 640px) { .container { padding: 0 32px; } }
+    @media (min-width: 1024px) { .container { padding: 0 48px; } }
+
+    .header-inner {
+      height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-light);
+    }
+    .brand-mark {
+      width: 34px;
+      height: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 16px;
+      letter-spacing: -0.06em;
+      border: 1px solid rgba(244, 247, 250, 0.28);
+      border-radius: 3px;
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -0.02em;
+    }
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 32px;
+    }
+    @media (min-width: 1024px) { .nav-links { display: flex; } }
+    .nav-links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-muted-light);
+      text-decoration: none;
+      transition: color 200ms var(--ease-studio);
+    }
+    .nav-links a:hover { color: var(--text-light); }
+    .nav-cta {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      min-height: 40px;
+      padding: 0 20px;
+      border-radius: 4px;
+      background: var(--cobalt-500);
+      color: var(--paper-0);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+    }
+    .nav-cta:hover { background: var(--cobalt-400); }
+    @media (min-width: 1024px) { .nav-cta { display: inline-flex; } }
+    .menu-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: 4px;
+      border: 1px solid var(--ink-700);
+      background: transparent;
+      color: var(--text-light);
+      cursor: pointer;
+    }
+    @media (min-width: 1024px) { .menu-btn { display: none; } }
+
+    /* Hero Motion Poster Stage */
+    .hero {
+      position: relative;
+      min-height: calc(100svh - 76px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background: var(--ink-900);
+      overflow: hidden;
+    }
+
+    /* Kinetic SVG Graphic Engine Layer */
+    .kinetic-svg-wrap {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .kinetic-svg {
+      position: absolute;
+      right: -120px;
+      top: 50%;
+      width: 560px;
+      height: 560px;
+      transform: translate(calc(var(--px) * 18px), calc(-50% + var(--py) * 14px));
+      transition: transform 280ms var(--ease-studio);
+      opacity: 0.92;
+    }
+    @media (min-width: 1024px) {
+      .kinetic-svg {
+        right: -4%;
+        width: 720px;
+        height: 720px;
+      }
+    }
+    @media (max-width: 767px) {
+      .kinetic-svg {
+        right: -150px;
+        top: 24%;
+        width: 420px;
+        height: 420px;
+        opacity: 0.65;
+      }
+    }
+
+    .spin-slow {
+      transform-origin: 360px 360px;
+      animation: rotateCW 38s linear infinite;
+    }
+    .spin-reverse {
+      transform-origin: 360px 360px;
+      animation: rotateCCW 26s linear infinite;
+    }
+    .pulse-ring {
+      transform-origin: 360px 360px;
+      animation: breatheRing 6s var(--ease-studio) infinite;
+    }
+    .draw-arc {
+      stroke-dasharray: 420 180;
+      animation: dashFlow 9s linear infinite;
+    }
+    .hero.cta-engaged .pulse-ring {
+      stroke: var(--cobalt-400);
+      stroke-width: 1.8;
+    }
+    .hero.motion-paused * {
+      animation-play-state: paused !important;
+    }
+
+    @keyframes rotateCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes rotateCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes breatheRing {
+      0%, 100% { transform: scale(1); opacity: 0.55; }
+      50% { transform: scale(1.045); opacity: 0.95; }
+    }
+    @keyframes dashFlow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -600; }
+    }
+
+    /* Top Architectural Ticker / Datum */
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid var(--ink-700);
+      background: rgba(9, 18, 28, 0.72);
+    }
+    .top-bar-inner {
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .mono-label {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted-light);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .mono-label .num { color: var(--cobalt-400); }
+    .motion-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 36px;
+      padding: 0 12px;
+      border-radius: 3px;
+      border: 1px solid var(--ink-700);
+      background: var(--ink-950);
+      color: var(--text-muted-light);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: color 200ms, border-color 200ms;
+    }
+    .motion-toggle:hover { color: var(--text-light); border-color: var(--cobalt-500); }
+    .motion-toggle:focus-visible { outline: 2px solid var(--cobalt-400); outline-offset: 2px; }
+    .dot-live {
+      width: 6px;
+      height: 6px;
+      border-radius: 1px;
+      background: var(--cobalt-500);
+    }
+
+    /* Kinetic Dual-Polarity Shutter Ribbon (Your Brand. Your Website. Your System.) */
+    .shutter-band {
+      position: relative;
+      z-index: 10;
+      border-bottom: 1px solid var(--ink-700);
+      background: var(--ink-950);
+      overflow: hidden;
+    }
+    .shutter-track {
+      position: relative;
+      height: 52px;
+      display: flex;
+      align-items: center;
+    }
+    @media (min-width: 1024px) { .shutter-track { height: 58px; } }
+
+    .shutter-text-dark,
+    .shutter-text-light {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(14px, 3.6vw, 20px);
+      letter-spacing: -0.02em;
+    }
+    .shutter-text-dark {
+      color: rgba(244, 247, 250, 0.34);
+    }
+    /* Sweeping Alabaster Aperture inverting the tagline in real time */
+    .shutter-aperture {
+      position: absolute;
+      inset: 0;
+      background: var(--paper-50);
+      display: flex;
+      align-items: center;
+      animation: shutterSweep 7.5s var(--ease-studio) infinite alternate;
+      clip-path: inset(0 62% 0 0%);
+    }
+    .shutter-text-light {
+      color: var(--text-dark);
+    }
+    .shutter-accent {
+      color: var(--cobalt-600);
+    }
+    @keyframes shutterSweep {
+      0%   { clip-path: inset(0 68% 0 0%); }
+      50%  { clip-path: inset(0 32% 0 34%); }
+      100% { clip-path: inset(0 0% 0 66%); }
+    }
+
+    /* Main Typographic Composition */
+    .stage-main {
+      position: relative;
+      z-index: 10;
+      flex: 1;
+      display: flex;
+      align-items: center;
+      padding: 36px 0 32px;
+    }
+    @media (min-width: 1024px) { .stage-main { padding: 48px 0 40px; } }
+
+    .headline-mask {
+      display: block;
+      overflow: hidden;
+      padding-bottom: 0.06em;
+    }
+    .headline-line {
+      display: block;
+      transform: translateY(112%);
+      opacity: 0;
+      animation: slitReveal 880ms var(--ease-studio) forwards;
+    }
+    .headline-mask:nth-child(1) .headline-line { animation-delay: 80ms; }
+    .headline-mask:nth-child(2) .headline-line { animation-delay: 210ms; }
+    .headline-mask:nth-child(3) .headline-line { animation-delay: 340ms; }
+
+    @keyframes slitReveal {
+      from { transform: translateY(112%); opacity: 0; }
+      to   { transform: translateY(0%); opacity: 1; }
+    }
+
+    .hero-h1 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: clamp(2.25rem, 9.2vw, 3.25rem);
+      line-height: 0.99;
+      letter-spacing: -0.04em;
+      color: var(--text-light);
+    }
+    @media (min-width: 768px) {
+      .hero-h1 {
+        font-size: clamp(3.3rem, 6.2vw, 4.45rem);
+        line-height: 0.95;
+      }
+    }
+    @media (min-width: 1024px) {
+      .hero-h1 {
+        font-size: clamp(4.15rem, 5.9vw, 5.65rem);
+        line-height: 0.94;
+        letter-spacing: -0.044em;
+      }
+    }
+    .indent-line {
+      display: inline;
+    }
+    @media (min-width: 768px) {
+      .indent-line {
+        display: block;
+        padding-left: 7%;
+      }
+    }
+    .line-with-rule {
+      display: inline;
+    }
+    @media (min-width: 768px) {
+      .line-with-rule {
+        display: flex;
+        align-items: center;
+        gap: 28px;
+      }
+    }
+    .kinetic-rule {
+      display: none;
+    }
+    @media (min-width: 768px) {
+      .kinetic-rule {
+        display: block;
+        height: 2px;
+        flex: 1;
+        max-width: 240px;
+        background: linear-gradient(90deg, var(--cobalt-500) 0%, rgba(244, 247, 250, 0.28) 100%);
+        transform-origin: left;
+        transform: scaleX(0);
+        animation: ruleGrow 900ms var(--ease-studio) 480ms forwards;
+      }
+    }
+    @keyframes ruleGrow {
+      to { transform: scaleX(1); }
+    }
+
+    /* Lower Asymmetric Action Stage */
+    .lower-stage {
+      position: relative;
+      z-index: 10;
+      border-top: 1px solid var(--ink-700);
+      background: linear-gradient(180deg, rgba(9, 18, 28, 0.7) 0%, var(--ink-950) 100%);
+    }
+    .lower-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      padding: 28px 0 36px;
+    }
+    @media (min-width: 1024px) {
+      .lower-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        align-items: center;
+        gap: 48px;
+        padding: 34px 0 40px;
+      }
+    }
+
+    .hero-lead {
+      max-width: 48ch;
+      font-size: 15.5px;
+      line-height: 1.62;
+      color: var(--text-muted-light);
+    }
+    @media (min-width: 1024px) { .hero-lead { font-size: 16.5px; } }
+
+    .cta-row {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .cta-row {
+        flex-direction: row;
+        align-items: center;
+        gap: 24px;
+      }
+    }
+    @media (min-width: 1024px) {
+      .cta-row { justify-content: flex-end; }
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: 4px;
+      background: var(--cobalt-500);
+      color: var(--paper-0);
+      font-size: 15px;
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background 200ms var(--ease-studio);
+    }
+    .btn-primary:hover { background: var(--cobalt-400); }
+    .btn-primary svg { transition: transform 200ms var(--ease-studio); }
+    .btn-primary:hover svg { transform: translateX(4px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--text-light);
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .btn-secondary span {
+      border-bottom: 1px solid rgba(244, 247, 250, 0.35);
+      padding-bottom: 2px;
+      transition: border-color 200ms, color 200ms;
+    }
+    .btn-secondary:hover { color: var(--cobalt-400); }
+    .btn-secondary:hover span { border-color: var(--cobalt-400); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .headline-line, .kinetic-rule {
+        animation: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+      }
+      .spin-slow, .spin-reverse, .pulse-ring, .draw-arc, .shutter-aperture {
+        animation: none !important;
+      }
+      .shutter-aperture {
+        clip-path: inset(0 66% 0 0%);
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Coach Rise home">
+        <span class="brand-mark" aria-hidden="true">CR</span>
+        <span class="brand-name">Coach Rise</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#who-we-serve">Who We Serve</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#process">Process</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a href="#project-inquiry" class="nav-cta">Start a Project</a>
+      <button class="menu-btn" type="button" aria-label="Open navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="top" class="hero" aria-labelledby="hero-heading">
+      <!-- Bespoke Animated SVG Kinetic Compass & Architectural Aperture -->
+      <div class="kinetic-svg-wrap" aria-hidden="true">
+        <svg class="kinetic-svg" viewBox="0 0 720 720" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Outer calibrated orbital ring -->
+          <g class="spin-slow">
+            <circle cx="360" cy="360" r="320" stroke="#1E2F42" stroke-width="1" stroke-dasharray="4 8"/>
+            <circle cx="360" cy="360" r="286" stroke="#1E2F42" stroke-width="1"/>
+            <path class="draw-arc" d="M 360 74 A 286 286 0 0 1 646 360" stroke="#3B82F6" stroke-width="2"/>
+            <path d="M 360 646 A 286 286 0 0 1 112 503" stroke="#F6F7F5" stroke-opacity="0.35" stroke-width="1.5"/>
+            <!-- Precision degree ticks -->
+            <line x1="360" y1="28" x2="360" y2="54" stroke="#60A5FA" stroke-width="1.5"/>
+            <line x1="692" y1="360" x2="666" y2="360" stroke="#F6F7F5" stroke-opacity="0.5" stroke-width="1.5"/>
+            <line x1="360" y1="692" x2="360" y2="666" stroke="#1E2F42" stroke-width="1.5"/>
+            <line x1="28" y1="360" x2="54" y2="360" stroke="#1E2F42" stroke-width="1.5"/>
+          </g>
+
+          <!-- Counter-rotating architectural geometric frame -->
+          <g class="spin-reverse">
+            <rect x="170" y="170" width="380" height="380" stroke="#1E2F42" stroke-width="1"/>
+            <rect x="218" y="218" width="284" height="284" stroke="#F6F7F5" stroke-opacity="0.16" stroke-width="1" transform="rotate(45 360 360)"/>
+            <circle cx="550" cy="170" r="4" fill="#3B82F6"/>
+            <circle cx="170" cy="550" r="3" fill="#F6F7F5" fill-opacity="0.65"/>
+          </g>
+
+          <!-- Breathing precision reticle core -->
+          <g class="pulse-ring">
+            <circle cx="360" cy="360" r="142" stroke="#3B82F6" stroke-opacity="0.5" stroke-width="1.2"/>
+            <circle cx="360" cy="360" r="68" stroke="#F6F7F5" stroke-opacity="0.22" stroke-width="1"/>
+            <line x1="360" y1="196" x2="360" y2="524" stroke="#1E2F42" stroke-width="1"/>
+            <line x1="196" y1="360" x2="524" y2="360" stroke="#1E2F42" stroke-width="1"/>
+            <rect x="355" y="355" width="10" height="10" fill="#3B82F6"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Top Bar with Live Motion Control -->
+      <div class="top-bar">
+        <div class="container top-bar-inner">
+          <div class="mono-label">
+            <span class="num">01</span>
+            <span>/</span>
+            <span>SPECIALIZED WEB DESIGN STUDIO</span>
+          </div>
+          <button type="button" class="motion-toggle" id="motion-toggle" aria-pressed="false">
+            <span class="dot-live" aria-hidden="true"></span>
+            <span id="motion-label">PAUSE MOTION</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Dual-Polarity Kinetic Shutter Band -->
+      <div class="shutter-band" aria-label="Your Brand. Your Website. Your System.">
+        <div class="container">
+          <div class="shutter-track">
+            <div class="shutter-text-dark" aria-hidden="true">
+              <span>Your Brand.</span>
+              <span>Your Website.</span>
+              <span>Your System.</span>
+            </div>
+            <div class="shutter-aperture">
+              <div class="container">
+                <div class="shutter-text-light">
+                  <span>Your Brand.</span>
+                  <span>Your Website.</span>
+                  <span class="shutter-accent">Your System.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Choreographed Kinetic Typographic Stage -->
+      <div class="stage-main">
+        <div class="container">
+          <h1 id="hero-heading" class="hero-h1">
+            <span class="headline-mask">
+              <span class="headline-line">Your Business Deserves</span>
+            </span>
+            <span class="headline-mask">
+              <span class="headline-line indent-line">a Website That Works</span>
+            </span>
+            <span class="headline-mask">
+              <span class="headline-line line-with-rule">
+                <span>as Hard as You Do.</span>
+                <span class="kinetic-rule" aria-hidden="true"></span>
+              </span>
+            </span>
+          </h1>
+        </div>
+      </div>
+
+      <!-- Lower Conversion Stage -->
+      <div class="lower-stage">
+        <div class="container lower-grid">
+          <p class="hero-lead">
+            We create custom websites for fitness coaches, personal trainers, gyms, fitness studios, wellness brands, and health clinics.
+          </p>
+          <div class="cta-row">
+            <a href="#project-inquiry" class="btn-primary" id="primary-cta">
+              <span>Start Your Project</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#capabilities" class="btn-secondary">
+              <span>Explore Our Approach</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const hero = document.getElementById('top');
+      const toggleBtn = document.getElementById('motion-toggle');
+      const toggleLabel = document.getElementById('motion-label');
+      const primaryCta = document.getElementById('primary-cta');
+      let paused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+      function syncMotionUI() {
+        hero.classList.toggle('motion-paused', paused);
+        toggleBtn.setAttribute('aria-pressed', String(paused));
+        toggleLabel.textContent = paused ? 'PLAY MOTION' : 'PAUSE MOTION';
+      }
+      syncMotionUI();
+
+      toggleBtn.addEventListener('click', () => {
+        paused = !paused;
+        syncMotionUI();
+      });
+
+      primaryCta.addEventListener('mouseenter', () => hero.classList.add('cta-engaged'));
+      primaryCta.addEventListener('mouseleave', () => hero.classList.remove('cta-engaged'));
+
+      window.addEventListener('pointermove', (e) => {
+        if (paused) return;
+        const nx = (e.clientX / window.innerWidth) * 2 - 1;
+        const ny = (e.clientY / window.innerHeight) * 2 - 1;
+        document.documentElement.style.setProperty('--px', nx.toFixed(3));
+        document.documentElement.style.setProperty('--py', ny.toFixed(3));
+      }, { passive: true });
+    })();
+  </script>
+</body>
+</html>

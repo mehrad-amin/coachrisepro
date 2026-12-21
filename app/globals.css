@@ -1,0 +1,428 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Dark Surfaces */
+  --color-ink-950: #060D14;
+  --color-ink-900: #09121C;
+  --color-ink-800: #101D2C;
+  --color-ink-700: #1E2F42;
+
+  /* Light Surfaces */
+  --color-paper-50: #F6F7F5;
+  --color-paper-0: #FFFFFF;
+  --color-stone-200: #E2E5E0;
+
+  /* Typography */
+  --color-text-dark: #0C1622;
+  --color-text-muted-dark: #4A5868;
+  --color-text-light: #F4F7FA;
+  --color-text-muted-light: #94A3B8;
+
+  /* Restrained Accent */
+  --color-cobalt-600: #1D4ED8;
+  --color-cobalt-500: #3B82F6;
+  --color-cobalt-400: #60A5FA;
+
+  /* Semantic Feedback */
+  --color-error: #EF4444;
+  --color-success: #10B981;
+
+  /* Typography Families (bound to next/font/google variables) */
+  --font-display: var(--font-bricolage-grotesque), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-dm-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Architectural Motion Curve */
+  --ease-studio: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-ink-900);
+    color: var(--color-text-light);
+    font-family: var(--font-sans);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  img,
+  picture,
+  svg,
+  video {
+    display: block;
+    max-width: 100%;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-cobalt-500);
+    outline-offset: 2px;
+  }
+
+  ::selection {
+    background-color: var(--color-cobalt-500);
+    color: #ffffff;
+  }
+}
+
+/* ========================================================================== */
+/* BEYOND THE FOG — Finger-Written Glass Typography & Cleared Pane Transitions */
+/* ========================================================================== */
+
+/* When the glass canvas is active, semantic headings and logo become visual
+   geometry sources for the condensation-clearing mask while staying 100%
+   selectable, screen-reader accessible, and layout-exact. */
+.cr-glass-section[data-glass-ready="true"] .cr-glass-written {
+  color: transparent !important;
+}
+
+.cr-glass-section[data-glass-ready="true"] .cr-glass-written::selection,
+.cr-glass-section[data-glass-ready="true"] .cr-glass-written *::selection {
+  color: #ffffff;
+  background-color: rgba(59, 130, 246, 0.45);
+}
+
+.cr-glass-section[data-glass-ready="true"] [data-glass-write="logo"] img,
+.cr-glass-section[data-glass-ready="true"] [data-glass-write="logo"] [data-glass-wordmark="true"] {
+  opacity: 0 !important;
+}
+
+/* First-paint CSS condensation atmosphere matching twilight-mist while the
+   lightweight static droplet WebP and live Canvas engine initialize. */
+.cr-hero-initial-glass {
+  background-image:
+    linear-gradient(
+      114deg,
+      rgba(246, 247, 245, 0) 22%,
+      rgba(246, 247, 245, 0.068) 33%,
+      rgba(246, 247, 245, 0) 44%,
+      rgba(96, 165, 250, 0) 58%,
+      rgba(96, 165, 250, 0.048) 64%,
+      rgba(96, 165, 250, 0) 70%
+    ),
+    radial-gradient(
+      ellipse at 50% 48%,
+      rgba(228, 236, 244, 0) 28%,
+      rgba(228, 236, 244, 0.18) 70%,
+      rgba(228, 236, 244, 0.38) 100%
+    ),
+    radial-gradient(
+      ellipse at 34% 36%,
+      rgba(244, 247, 250, 0.14) 5%,
+      rgba(30, 47, 66, 0.14) 55%,
+      rgba(9, 18, 28, 0.24) 100%
+    ),
+    linear-gradient(
+      135deg,
+      rgba(188, 204, 222, 0.68) 0%,
+      rgba(158, 178, 200, 0.58) 45%,
+      rgba(138, 160, 186, 0.66) 100%
+    );
+}
+
+/* Prevent premature unanimated white Hero headline/logo flash before the
+   finger-writing canvas mask is ready (reduced-motion shows them immediately). */
+@media (prefers-reduced-motion: no-preference) {
+  .cr-glass-section[data-glass-hero="true"][data-glass-ready="false"] .cr-glass-written {
+    color: transparent !important;
+  }
+
+  .cr-glass-section[data-glass-hero="true"][data-glass-ready="false"] [data-glass-write="logo"] img,
+  .cr-glass-section[data-glass-hero="true"][data-glass-ready="false"] [data-glass-write="logo"] [data-glass-wordmark="true"] {
+    opacity: 0 !important;
+  }
+}
+
+/* Hero text readability directly over fogged glass without opaque boxes */
+.cr-hero-glass-copy {
+  text-shadow:
+    0 1px 3px rgba(4, 10, 18, 0.55),
+    0 4px 18px rgba(4, 10, 18, 0.42);
+}
+
+/* Restrained horizontal wipe-clearing reveal for supporting copy & CTAs
+   (only active under prefers-reduced-motion: no-preference) */
+@media (prefers-reduced-motion: no-preference) {
+  .cr-glass-section[data-glass-panes="pending"] .cr-pane-wipe {
+    opacity: 0.14;
+    clip-path: inset(0 18% 0 0);
+    filter: blur(2px);
+    transition:
+      opacity 720ms var(--ease-studio),
+      clip-path 860ms var(--ease-studio),
+      filter 720ms var(--ease-studio);
+  }
+
+  .cr-glass-section[data-glass-panes="revealed"] .cr-pane-wipe {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+    filter: blur(0px);
+    transition:
+      opacity 720ms var(--ease-studio),
+      clip-path 860ms var(--ease-studio),
+      filter 720ms var(--ease-studio);
+  }
+
+  /* Hero supporting paragraph: deliberate ~2s condensation-clearing reveal */
+  .cr-glass-section[data-glass-panes="pending"] .cr-hero-support-reveal {
+    opacity: 0;
+    filter: blur(3px);
+    transform: translateY(6px);
+    transition:
+      opacity 2000ms var(--ease-studio),
+      filter 1900ms var(--ease-studio),
+      transform 2000ms var(--ease-studio);
+  }
+
+  .cr-glass-section[data-glass-panes="revealed"] .cr-hero-support-reveal {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+    transition:
+      opacity 2000ms var(--ease-studio),
+      filter 1900ms var(--ease-studio),
+      transform 2000ms var(--ease-studio);
+  }
+
+  /* Hero CTAs & tagline: smooth ~1s appearance after supporting text begins */
+  .cr-glass-section[data-glass-ctas="pending"] .cr-hero-cta-reveal {
+    opacity: 0;
+    filter: blur(2px);
+    transform: translateY(6px);
+    transition:
+      opacity 1000ms var(--ease-studio),
+      filter 950ms var(--ease-studio),
+      transform 1000ms var(--ease-studio);
+  }
+
+  .cr-glass-section[data-glass-ctas="revealed"] .cr-hero-cta-reveal {
+    opacity: 1;
+    filter: blur(0px);
+    transform: translateY(0);
+    transition:
+      opacity 1000ms var(--ease-studio),
+      filter 950ms var(--ease-studio),
+      transform 1000ms var(--ease-studio);
+  }
+}
+
+/* Lightweight Reveal Utility (content stays visible by default without JS) */
+.cr-reveal {
+  transition:
+    opacity 550ms var(--ease-studio),
+    transform 550ms var(--ease-studio);
+}
+
+.cr-reveal[data-reveal="hidden"] {
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.cr-reveal[data-reveal="visible"] {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ========================================================================== */
+/* UNIFIED GLASS MATERIAL SYSTEM (Round 04 — Smoked & Daylight Glass)         */
+/* Consistent optical behavior across dark and light atmospheres so every     */
+/* section reads as the same architectural glass under different lighting.    */
+/* ========================================================================== */
+
+.cr-glass-dark {
+  background-color: rgba(8, 16, 27, 0.54);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(255, 255, 255, 0.02) 28%,
+    rgba(255, 255, 255, 0) 60%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 12px 34px rgba(3, 8, 15, 0.22);
+  backdrop-filter: blur(14px) saturate(1.22);
+  -webkit-backdrop-filter: blur(14px) saturate(1.22);
+}
+
+.cr-glass-dark-elevated {
+  background-color: rgba(8, 16, 27, 0.60);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.095) 0%,
+    rgba(255, 255, 255, 0.025) 24%,
+    rgba(255, 255, 255, 0) 58%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.20),
+    0 16px 42px rgba(3, 8, 15, 0.26);
+  backdrop-filter: blur(16px) saturate(1.25);
+  -webkit-backdrop-filter: blur(16px) saturate(1.25);
+}
+
+.cr-glass-dark-input {
+  background-color: rgba(6, 13, 22, 0.56);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 2px rgba(2, 6, 12, 0.28);
+}
+
+.cr-glass-light {
+  background-color: rgba(255, 255, 255, 0.42);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.34) 0%,
+    rgba(255, 255, 255, 0.06) 40%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border: 1px solid rgba(12, 22, 34, 0.10);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.72),
+    0 8px 24px rgba(12, 22, 34, 0.04);
+}
+
+.cr-glass-light-active {
+  background-color: rgba(255, 255, 255, 0.64);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.52) 0%,
+    rgba(255, 255, 255, 0.12) 45%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border: 1px solid rgba(29, 78, 216, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 12px 30px rgba(12, 22, 34, 0.06);
+}
+
+/* Smooth short transitions for interactive panels & FAQ accordion */
+.cr-faq-collapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 240ms var(--ease-studio),
+    opacity 200ms var(--ease-studio);
+}
+
+.cr-faq-collapse[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.cr-faq-collapse > div {
+  overflow: hidden;
+}
+
+@keyframes crPanelFadeIn {
+  from {
+    opacity: 0.35;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cr-panel-swap {
+  animation: crPanelFadeIn 220ms var(--ease-studio) both;
+}
+
+/* Mobile 3D Architectural Glass Card Deck (Section 04 — What We Build) */
+.cr-deck-control {
+  background-color: rgba(250, 249, 246, 0.88);
+  background-image: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.62) 0%,
+    rgba(255, 255, 255, 0.14) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  border: 1px solid rgba(12, 22, 34, 0.14);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    0 4px 12px rgba(10, 22, 36, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.cr-deck-card {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  transition:
+    transform 480ms var(--ease-studio),
+    opacity 380ms var(--ease-studio),
+    box-shadow 420ms var(--ease-studio),
+    background-color 380ms var(--ease-studio);
+}
+
+.cr-deck-card-front {
+  background-color: rgba(248, 247, 244, 0.96);
+  background-image: linear-gradient(
+    165deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(255, 255, 255, 0.20) 36%,
+    rgba(236, 234, 228, 0.10) 100%
+  );
+  border: 1px solid rgba(29, 78, 216, 0.30);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.96),
+    inset 0 -1px 0 rgba(12, 22, 34, 0.04),
+    0 20px 44px rgba(10, 22, 36, 0.15),
+    0 6px 14px rgba(10, 22, 36, 0.07);
+  backdrop-filter: blur(22px) saturate(1.12);
+  -webkit-backdrop-filter: blur(22px) saturate(1.12);
+}
+
+.cr-deck-card-back {
+  background-color: rgba(235, 232, 225, 0.88);
+  background-image: linear-gradient(
+    170deg,
+    rgba(255, 255, 255, 0.42) 0%,
+    rgba(255, 255, 255, 0.08) 45%,
+    rgba(12, 22, 34, 0.05) 100%
+  );
+  border: 1px solid rgba(12, 22, 34, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.74),
+    0 12px 26px rgba(10, 22, 36, 0.10);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+.cr-deck-card-dragging {
+  transition: none;
+}
+
+/* Respect reduced motion cleanly without breaking color/focus transitions */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .cr-glass-section .cr-pane-wipe,
+  .cr-glass-section .cr-hero-support-reveal,
+  .cr-glass-section .cr-hero-cta-reveal,
+  .cr-reveal,
+  .cr-reveal[data-reveal="hidden"],
+  .cr-reveal[data-reveal="visible"],
+  .cr-faq-collapse,
+  .cr-panel-swap {
+    opacity: 1 !important;
+    clip-path: none !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .cr-deck-card {
+    transition: none !important;
+    animation: none !important;
+  }
+}
