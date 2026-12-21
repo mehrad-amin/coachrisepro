@@ -4,6 +4,20 @@ All notable planning milestones, specification updates, and implementation phase
 
 ---
 
+## [Cloudflare Worker Naming Alignment (`coachrisepro`)] — 2026-12-21
+
+### Fixed
+- **Cloudflare Workers Builds Error `10143` (`wrangler.jsonc`):**
+  - Updated top-level Worker `name` from `"coach-rise-pro"` to `"coachrisepro"`.
+  - Updated `WORKER_SELF_REFERENCE` service binding `service` value from `"coach-rise-pro"` to `"coachrisepro"`.
+  - Preserved all compatibility flags, compatibility date, assets configuration, observability, `SITE_URL`, and OpenNext scripts unchanged.
+
+### Verified
+- `npm run cf:build`: Exited with code `0`; generated `.open-next/worker.js` and `.open-next/assets`.
+- Programmatic `wrangler.jsonc` validation confirmed `name === "coachrisepro"`, `WORKER_SELF_REFERENCE.service === "coachrisepro"`, valid JSONC syntax, and presence of Worker entry point and static assets.
+
+---
+
 ## [Final Visual Bug Fix & Cloudflare OpenNext Preparation] — 2026-12-21
 
 ### Fixed
