@@ -48,6 +48,7 @@ export default function InquirySection() {
     eyebrow,
     heading,
     lead,
+    trustStatementTitle,
     trustStatement,
     reassurance,
     businessTypes,
@@ -263,9 +264,16 @@ export default function InquirySection() {
               </p>
 
               {/* Integrated Trust Statement */}
-              <p className="border-l-2 border-cobalt-400 pl-3.5 font-sans text-[14px] font-medium leading-[1.55] text-[#F4F8FC]">
-                {trustStatement}
-              </p>
+              <div className="space-y-1.5 border-l-2 border-cobalt-400 pl-3.5">
+                {trustStatementTitle && (
+                  <p className="font-sans text-[14.5px] font-semibold leading-[1.45] text-[#F4F8FC]">
+                    {trustStatementTitle}
+                  </p>
+                )}
+                <p className="font-sans text-[13.5px] leading-[1.6] text-[#D8E3EE]">
+                  {trustStatement}
+                </p>
+              </div>
 
               <ul className="space-y-3 border-t border-white/[0.12] pt-5">
                 {reassurance.map((line) => (
@@ -394,7 +402,7 @@ export default function InquirySection() {
                       type="text"
                       required
                       autoComplete="organization"
-                      placeholder="Your brand, gym, clinic, or personal name"
+                      placeholder="Your business or brand name"
                       value={form.businessName}
                       onChange={(e) =>
                         updateField("businessName", e.target.value)
@@ -536,7 +544,7 @@ export default function InquirySection() {
                       aria-label={
                         selectedCountry
                           ? `Country code ${selectedCountry.name} +${selectedCountry.callingCode}`
-                          : "Select country calling code"
+                          : "Select country code"
                       }
                       className="inline-flex shrink-0 items-center gap-1.5 border-r border-white/[0.14] px-3 font-mono text-sm text-text-light transition-colors hover:bg-white/[0.06] focus-visible:outline-none"
                     >
@@ -560,7 +568,7 @@ export default function InquirySection() {
                       inputMode="tel"
                       required
                       autoComplete="tel-national"
-                      placeholder="Local mobile or WhatsApp number"
+                      placeholder="Your WhatsApp number"
                       value={form.nationalNumber}
                       onChange={(e) => {
                         setForm((prev) => ({
@@ -604,8 +612,8 @@ export default function InquirySection() {
                             setCountrySearch(e.target.value);
                             setActiveOptionIdx(0);
                           }}
-                          placeholder="Search country, ISO, or +code..."
-                          aria-label="Search country calling code"
+                          placeholder="Search country or +code..."
+                          aria-label="Search country code"
                           className="w-full bg-transparent py-1 font-sans text-base text-text-light placeholder:text-[#7E92A8] focus:outline-none sm:text-sm"
                         />
                       </div>
@@ -680,7 +688,7 @@ export default function InquirySection() {
                     type="text"
                     required
                     autoComplete="off"
-                    placeholder="@yourusername or instagram.com/yourusername"
+                    placeholder="@yourusername"
                     value={form.instagram}
                     onChange={(e) => updateField("instagram", e.target.value)}
                     aria-invalid={errors.instagram ? "true" : undefined}

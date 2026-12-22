@@ -370,7 +370,7 @@ export default function CapabilitiesMobileCarousel({ items }) {
                     tabIndex={isActive ? 0 : -1}
                     className="inline-flex min-h-11 items-center gap-2 font-sans text-sm font-semibold text-cobalt-600 transition-colors duration-200 hover:text-[#0C1622] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt-600"
                   >
-                    <span>Discuss your website scope</span>
+                    <span>Discuss Your Project</span>
                     <ArrowRight size={15} strokeWidth={1.75} aria-hidden="true" />
                   </a>
                 </div>

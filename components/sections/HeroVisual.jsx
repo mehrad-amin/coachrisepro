@@ -124,6 +124,12 @@ export default function HeroVisual({ content }) {
                 {content.secondaryCta.label}
               </a>
             </div>
+
+            {content.paymentReassurance && (
+              <p className="cr-hero-glass-copy cr-hero-cta-reveal relative z-30 mt-4 font-sans text-sm font-medium text-[#E2ECF6]/92">
+                {content.paymentReassurance}
+              </p>
+            )}
           </div>
         </div>
 

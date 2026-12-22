@@ -4,6 +4,51 @@ All notable planning milestones, specification updates, and implementation phase
 
 ---
 
+## [Round 06 — Conversion & Content Refinement] — 2026-12-22
+
+### Changed
+- **Core Commercial Promise & Payment Guarantee (`data/siteContent.js`, `components/sections/HeroVisual.jsx`, `components/sections/InquirySection.jsx`):**
+  - Added exact primary promise `"No Payment Until You're 100% Satisfied."` as restrained 1-line microcopy directly beneath Hero CTAs (preserving approved Hero headline and supporting paragraph verbatim).
+  - Updated Project Inquiry trust callout to present `"No Payment Until You're 100% Satisfied."` alongside the approved supporting explanation covering initial preview, agreed-scope revisions, and payment after final approval.
+- **Our Process (`data/siteContent.js`):**
+  - Aligned the 4 existing stages (`Discover`, `Design & Preview`, `Review & Refine`, `Approve & Launch`) with the actual Coach Rise customer journey: Instagram/brand discovery → custom build & initial demo preview link → feedback & agreed-scope refinement → final approval, payment, final live link, and optional custom domain arranged afterward.
+- **Why Coach Rise (`data/siteContent.js`):**
+  - Refined all 6 principles (`Built Around Your Brand`, `A Dedicated Online Presence`, `A Clear Customer Journey`, `A Thoughtful Review Process`, `Lightweight by Design`, `A Personal, Direct Process`) and section lead to remove conceptual repetition around templates and communicate distinct business value.
+- **FAQ (`data/siteContent.js`):**
+  - Refined `When do I need to pay?`, `How is pricing structured?`, `How do revisions and feedback work?`, and `What materials do I need before we start?` for commercial consistency and clarity.
+  - Added `How is my website delivered, and what about a custom domain?` (`id: "custom-domain"`) clarifying demo preview link, final live link after approval/payment, and optional custom domain activation/separate domain costs.
+- **Inquiry Form & CTAs (`components/sections/InquirySection.jsx`, `lib/inquiryValidation.js`, `components/sections/CapabilitiesSection.jsx`, `components/sections/CapabilitiesMobileCarousel.jsx`):**
+  - Updated placeholders to exact approved wording (`Your business or brand name`, `Your WhatsApp number`, `@yourusername`), kept Instagram required, removed `"ISO"` from the country search placeholder (`Search country or +code...`), and simplified Instagram validation messages (`username` instead of `handle`).
+  - Refined Hero secondary CTA (`Explore Our Approach` → `See What We Build`, preserving `#capabilities`) and Capabilities CTA (`Discuss your website scope` → `Discuss Your Project`, preserving `#project-inquiry`).
+- **Master Content Exports (`docs/CONTENT_MASTER_EXPORT.md`, `docs/CONTENT_MASTER_EXPORT.txt`):**
+  - Synchronized both verbatim exports to match the final Round 06 implementation.
+
+### Verified
+- `npx eslint app components data lib`: `0` errors, `0` warnings.
+- `npm run build`: Passed cleanly (`0` errors).
+- Focused 6-viewport browser QA (`375px`, `390px`, `430px`, `768px`, `1024px`, `1440px`): `0` horizontal overflow, `0` console/hydration errors, Hero copy preserved, all 11 FAQs & accordion verified, Inquiry form placeholders & 6-field required validation verified with zero Telegram/Cloudflare modifications.
+
+---
+
+## [Typography Integrity Audit, FAQ Glyph Fix & Content Master Export] — 2026-12-22
+
+### Fixed
+- **Mobile Navigation Drawer `FAQ` Glyph Rendering (`components/navigation/MobileNav.jsx`):**
+  - Root cause: Mobile navigation link labels used `font-display` (`Bricolage Grotesque`) while desktop navigation (`Navbar.jsx`), footer navigation (`FooterSection.jsx`), and the mobile drawer CTA all used `font-sans` (`DM Sans`). `Bricolage Grotesque`'s expressive uppercase `Q` glyph features a deep, swooping display tail that visually dipped below the baseline in the all-caps `FAQ` label (the only uppercase `Q` rendered in `font-display` on the site).
+  - Fix: Changed the mobile navigation label `<span>` class from `font-display` to `font-sans` while preserving exact size (`text-xl`), weight (`font-medium`), tracking (`tracking-[-0.02em]`), spacing, and hierarchy.
+
+### Added
+- **Complete Verbatim Website Content Exports:**
+  - `docs/CONTENT_MASTER_EXPORT.md` (structured Markdown for editorial review)
+  - `docs/CONTENT_MASTER_EXPORT.txt` (clean plain-text export for pasting/uploading to Google Gemini)
+
+### Verified
+- `npx eslint app components data lib`: `0` errors, `0` warnings.
+- `npm run build`: Passed cleanly (`0` errors).
+- Real-browser verification across `375px`, `390px`, `430px`, `768px`, `1024px`, and `1440px`: `0` console/hydration errors, `0` horizontal overflow, all 3 font families loaded cleanly, `FAQ` optically balanced in `#mobile-navigation-drawer`, FAQ accordion & inquiry form validation verified.
+
+---
+
 ## [Cloudflare Worker Naming Alignment (`coachrisepro`)] — 2026-12-21
 
 ### Fixed

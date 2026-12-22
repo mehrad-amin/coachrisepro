@@ -1,12 +1,21 @@
 # COACH RISE — AI Handoff Document
 
-**Last Updated:** 2026-12-20  
-**Current Status:** Complete 9-Section Visual Redesign (**Beyond the Fog — ADR-024**) + **Round 02** + **Round 03** + **Round 04 (ADR-025)** + **Round 04.1** + **Round 04.2** + **Round 04.2.1 (3-Layer 3D Mobile Deck, Opaque Frosted Glass & Top Controls)** — Verified & Production-Built  
+**Last Updated:** 2026-12-22  
+**Current Status:** Complete 9-Section Visual Redesign (**Beyond the Fog — ADR-024**) + **Rounds 02–04.2.1** + **Cloudflare OpenNext Prep** + **Typography Integrity Fix & Round 06 Conversion/Content Refinement** — Verified & Production-Built  
 **Workspace:** `C:\Users\R.F\.gemini\antigravity\scratch\coach-rise-studio`
 
 ---
 
 ## 1. What Has Been Completed
+
+### Round 06 — Conversion & Content Refinement + Typography Integrity Fix (2026-12-22)
+- **Mobile Nav `FAQ` Glyph Fix (`components/navigation/MobileNav.jsx`):** Changed mobile nav link label `<span>` from `font-display` (`Bricolage Grotesque`) to `font-sans` (`DM Sans`), resolving the dipping uppercase `Q` display tail and unifying navigation typography across Desktop, Mobile, and Footer.
+- **Conversion & Content Refinement (`data/siteContent.js`, `HeroVisual.jsx`, `CapabilitiesSection.jsx`, `CapabilitiesMobileCarousel.jsx`, `InquirySection.jsx`, `lib/inquiryValidation.js`):**
+  - Preserved approved Hero headline and supporting copy verbatim; added restrained 1-line `"No Payment Until You're 100% Satisfied."` reassurance beneath Hero CTAs and updated secondary CTA to `"See What We Build"` (`#capabilities`).
+  - Updated Project Inquiry trust callout with `"No Payment Until You're 100% Satisfied."` and the approved supporting explanation; refined Inquiry placeholders (`Your business or brand name`, `Your WhatsApp number`, `@yourusername`), kept Instagram required, removed `"ISO"` from country search placeholder (`Search country or +code...`), and simplified Instagram validation wording.
+  - Aligned `Why Coach Rise` (6 distinct principles), `Our Process` (`Discover`, `Design & Preview`, `Review & Refine`, `Approve & Launch`), `Capabilities` CTA (`Discuss Your Project`), and `FAQ` (11 items including demo preview link, final live link, and optional custom domain policy).
+  - Updated verbatim exports `docs/CONTENT_MASTER_EXPORT.md` and `docs/CONTENT_MASTER_EXPORT.txt`.
+- **Verification:** `npx eslint app components data lib` (`0/0`), `npm run build` (`0/0`), 6-viewport browser QA (`375px`, `390px`, `430px`, `768px`, `1024px`, `1440px`: `0` overflow, `0` console/hydration errors). Telegram backend, Cloudflare config, and deployment state untouched; no commit/push/deploy performed.
 
 ### Final Visual Bug Fix & Cloudflare OpenNext Preparation (2026-12-21)
 - **Carousel Clipping Fix (`components/sections/CapabilitiesMobileCarousel.jsx`):** Fixed `700px`–`767px` 3D plane-intersection clipping by moving `perspective: "980px"` directly onto the card grid (removing `transformStyle: "preserve-3d"` so strict `z-index` prevents overlap while preserving 3D depth) and applying `mx-auto max-w-[36rem]` unconditionally. Visually verified across `375px`–`1440px` (`docs/CAROUSEL_VISUAL_REGRESSION_REPORT.md`).

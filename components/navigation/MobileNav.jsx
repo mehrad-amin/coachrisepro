@@ -121,7 +121,7 @@ export default function MobileNav() {
                           onClick={() => closeMenu(false)}
                           className="flex min-h-14 items-center justify-between py-3 text-[#F4F8FC] drop-shadow-[0_1px_2px_rgba(4,10,18,0.4)] transition-colors duration-200 hover:text-cobalt-400"
                         >
-                          <span className="font-display text-xl font-medium tracking-[-0.02em]">
+                          <span className="font-sans text-xl font-medium tracking-[-0.02em]">
                             {item.label}
                           </span>
                           <span className="font-mono text-xs text-[#B8C7D8]/85">

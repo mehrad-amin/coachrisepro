@@ -56,9 +56,10 @@ export const HERO_CONTENT = {
     href: "#project-inquiry",
   },
   secondaryCta: {
-    label: "Explore Our Approach",
+    label: "See What We Build",
     href: "#capabilities",
   },
+  paymentReassurance: "No Payment Until You're 100% Satisfied.",
   sectorsMeta: "FITNESS / WELLNESS / HEALTH",
   tagline: "Your Brand. Your Website. Your System.",
 };
@@ -266,43 +267,43 @@ export const WHY_COACH_RISE_CONTENT = {
   index: "5",
   eyebrow: "WHY COACH RISE",
   heading: "A More Thoughtful Approach to Every Project.",
-  lead: "No templates. No unnecessary complexity. Just a website shaped around your business and the people you want to reach.",
+  lead: "No unnecessary complexity. Just a focused website shaped around your business, your audience, and a clear path to launch.",
   principles: [
     {
       index: "1",
       title: "Built Around Your Brand",
       description:
-        "Every project starts from your positioning, tone, and visual identity, never a pre-made layout waiting for a logo swap.",
+        "Every website is shaped around your identity, services, audience, and business goals so it reflects the real standard of your work.",
     },
     {
       index: "2",
-      title: "Designed for Your Audience",
+      title: "A Dedicated Online Presence",
       description:
-        "Structured around how fitness, wellness, and health clients read services, build trust, and decide to reach out.",
+        "Give visitors a focused home for your business rather than relying solely on social media profiles or generic link-in-bio pages.",
     },
     {
       index: "3",
-      title: "Responsive by Design",
+      title: "A Clear Customer Journey",
       description:
-        "Mobile layouts are shaped with the same care as desktop, with clear typography, comfortable tap targets, and natural scrolling.",
+        "Each section serves a clear purpose: helping visitors understand what you offer, trust your expertise, and take the next step.",
     },
     {
       index: "4",
-      title: "Clear Customer Journey",
+      title: "A Thoughtful Review Process",
       description:
-        "Each section serves one clear purpose: orient the visitor, explain what you offer, and make the next step easy.",
+        "You explore a live preview of your website and request agreed refinements before any payment is required.",
     },
     {
       index: "5",
       title: "Lightweight by Design",
       description:
-        "Your website is built to feel quick and effortless to use, without the heavy, sluggish experience of bloated website builders.",
+        "Focused, fast-feeling pages built for clean navigation and effortless browsing across mobile and desktop without unnecessary clutter.",
     },
     {
       index: "6",
-      title: "Focused on Your Business Goals",
+      title: "A Personal, Direct Process",
       description:
-        "Design decisions support what matters most: presenting your business clearly and turning interest into real inquiries.",
+        "Work directly with us from initial discovery to final delivery, with clear communication at every stage.",
     },
   ],
 };
@@ -311,35 +312,35 @@ export const PROCESS_CONTENT = {
   index: "6",
   eyebrow: "OUR PROCESS",
   heading: "A Clear, Structured Path from First Conversation to Launch.",
-  lead: "Collaboration stays calm, transparent, and predictable across four focused stages.",
+  lead: "Collaboration stays calm, transparent, and predictable — from initial discovery and a live preview to final approval before payment.",
   stages: [
     {
       index: "1",
       title: "Discover",
-      summary: "Understand the business, brand, audience, and requirements.",
+      summary: "Understand your business, brand, services, and goals.",
       detail:
-        "We review your services, target clients, existing brand assets, and business goals so every design decision rests on real clarity.",
+        "We review your Instagram profile, services, audience, preferences, and any existing brand materials so the website starts from real clarity.",
     },
     {
       index: "2",
-      title: "Design & Build",
-      summary: "Create a custom website based on the agreed direction.",
+      title: "Design & Preview",
+      summary: "Build your custom website and share an initial demo preview.",
       detail:
-        "We craft the visual system, page structure, responsive layouts, and inquiry flow with close attention to typography, pacing, and usability.",
+        "We design and develop your website around your brand identity, then share an initial preview link so you can explore the result before paying anything.",
     },
     {
       index: "3",
       title: "Review & Refine",
-      summary: "Collect feedback and make the agreed adjustments.",
+      summary: "Collect your feedback and refine within the agreed scope.",
       detail:
-        "You inspect the live build across desktop and mobile. We refine copy placement, visual details, and interactions until everything feels right.",
+        "You review the preview across desktop and mobile and share any changes you want. We complete the agreed refinements until you're completely satisfied.",
     },
     {
       index: "4",
-      title: "Launch",
-      summary: "Prepare and publish the finished website.",
+      title: "Approve & Launch",
+      summary: "Confirm final approval, complete payment, and go live.",
       detail:
-        "We verify cross-device responsiveness, form delivery, metadata, and performance before publishing your finished website cleanly.",
+        "Payment is requested only after your final approval. Once complete, your website is delivered on its final link, with optional custom domain setup arranged afterward if requested.",
     },
   ],
 };
@@ -348,7 +349,7 @@ export const FAQ_CONTENT = {
   index: "7",
   eyebrow: "FREQUENTLY ASKED QUESTIONS",
   heading: "Practical Answers Before You Reach Out.",
-  lead: "Clear, straightforward details on how we approach scope, pricing, payment, and launch.",
+  lead: "Clear, straightforward details on previews, pricing, payment, revisions, and custom domains.",
   items: [
     {
       id: "expensive",
@@ -360,19 +361,25 @@ export const FAQ_CONTENT = {
       id: "payment-timing",
       question: "When do I need to pay?",
       answer:
-        "You don't need to pay upfront. We complete the agreed project and give you the opportunity to review the finished website. Payment is only requested once you've reviewed the completed work and are fully satisfied with it. We want you to feel confident in what you're receiving before making your payment.",
+        "No Payment Until You're 100% Satisfied. We design and build your website, then share an initial preview link so you can explore it before paying anything. You can request the changes you need, and we'll refine the website within the agreed project scope until you're completely happy with the result. Payment is only required after your final approval.",
     },
     {
       id: "pricing",
       question: "How is pricing structured?",
       answer:
-        "Every project is scoped individually based on your business needs, number of sections or pages, content readiness, and functional requirements. After you submit an inquiry and we discuss your goals, we provide a clear, written scope and quote before any work begins.",
+        "Every project is scoped individually based on your business needs, number of sections or pages, content readiness, and the features needed. After you submit an inquiry and we discuss your goals, we provide a clear written scope and quote before any work begins.",
     },
     {
       id: "revisions",
       question: "How do revisions and feedback work?",
       answer:
-        "During the Review & Refine stage, you'll have the opportunity to review your website and share your feedback. We'll make the requested adjustments within the agreed project scope, so everything feels right before launch.",
+        "Once we share your initial website preview, you can review it thoroughly and share the changes you'd like. We complete the agreed revisions within the project scope before final approval and payment, so everything feels right before your website goes live.",
+    },
+    {
+      id: "custom-domain",
+      question: "How is my website delivered, and what about a custom domain?",
+      answer:
+        "Your initial preview is shared through a demo link so you can explore the website and request agreed refinements before paying. After your final approval and payment, the finished website is delivered through its final live link. If you would like a custom domain, we can arrange its activation and connection after payment; any domain registration or related domain costs are handled separately.",
     },
     {
       id: "timeline",
@@ -396,7 +403,7 @@ export const FAQ_CONTENT = {
       id: "materials",
       question: "What materials do I need before we start?",
       answer:
-        "You do not need everything finalized before reaching out. Existing logos, brand colors, photos, or notes about your services are helpful starting points, and during the Discover stage we clarify exactly what is needed and how to structure your copy.",
+        "You do not need everything finalized before reaching out. We review your existing Instagram profile along with any logos, brand colors, photos, or notes about your services, and during the Discover stage we clarify anything else needed.",
     },
     {
       id: "maintenance",
@@ -418,8 +425,9 @@ export const INQUIRY_CONTENT = {
   eyebrow: "PROJECT INQUIRY",
   heading: "Your Next Step Starts Here.",
   lead: "Tell us a little about your business. We'll learn what you need, explore the right direction, and help you move forward with a website built around your goals.",
+  trustStatementTitle: "No Payment Until You're 100% Satisfied.",
   trustStatement:
-    "Clear pricing. No upfront payment. You approve the finished website before you pay.",
+    "We design and build your website, then share an initial preview for your review. You can request the changes you need, and we'll refine the website within the agreed project scope until you're completely happy with the result. Payment is only required after your final approval.",
   reassurance: [
     "Every inquiry is reviewed directly — no automated sales funnels.",
     "Share as much or as little detail as you have ready right now.",
