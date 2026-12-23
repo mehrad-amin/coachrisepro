@@ -25,12 +25,12 @@ export default function HeroVisual({ content }) {
         <div className="relative col-span-4 flex flex-col justify-between py-24 pl-10">
           <div className="border-t border-white/[0.08] pt-3">
             <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/25">
-              COACH RISE / DIGITAL ARCHITECTURE
+              COACHRISE / CUSTOM WEB DESIGN
             </p>
           </div>
           <div className="my-auto flex flex-col gap-3 border-l border-cobalt-400/25 pl-4">
             <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-cobalt-400/45">
-              SURFACE 1 / BEYOND THE FOG
+              DESIGNED FOR CLARITY
             </span>
             <span className="max-w-[24ch] font-sans text-xs leading-relaxed text-white/30">
               Websites built around your business, your audience, and what makes

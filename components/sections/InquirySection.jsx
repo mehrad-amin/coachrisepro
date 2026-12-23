@@ -220,12 +220,12 @@ export default function InquirySection() {
       setStatus("error");
       setServerError(
         data.message ||
-          "Something went wrong while submitting your inquiry. Please try again in a moment."
+          "Something went wrong while sending your request. Please try again in a moment."
       );
     } catch {
       setStatus("error");
       setServerError(
-        "Something went wrong while submitting your inquiry. Please try again in a moment."
+        "Something went wrong while sending your request. Please try again in a moment."
       );
     } finally {
       isSubmittingRef.current = false;
@@ -292,7 +292,7 @@ export default function InquirySection() {
 
               <div className="border-t border-white/[0.12] pt-5">
                 <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#94A8BD]">
-                  DIRECT INSTAGRAM
+                  INSTAGRAM
                 </p>
                 <a
                   href={SITE_BRAND.contact.instagramUrl}
@@ -328,7 +328,7 @@ export default function InquirySection() {
                   onClick={() => setStatus("idle")}
                   className="mt-2 inline-flex min-h-11 items-center rounded-[4px] border border-white/20 px-4 py-2 font-sans text-sm font-medium text-text-light transition-colors hover:border-cobalt-400 hover:bg-white/[0.06]"
                 >
-                  Send another inquiry
+                  Send another request
                 </button>
               </div>
             ) : (
@@ -568,7 +568,7 @@ export default function InquirySection() {
                       inputMode="tel"
                       required
                       autoComplete="tel-national"
-                      placeholder="Your WhatsApp number"
+                      placeholder="Your phone number"
                       value={form.nationalNumber}
                       onChange={(e) => {
                         setForm((prev) => ({

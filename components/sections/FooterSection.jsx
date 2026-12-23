@@ -27,7 +27,7 @@ export default function FooterSection() {
           <div className="lg:col-span-5">
             <a
               href="#top"
-              aria-label="Coach Rise home"
+              aria-label="CoachRise home"
               className="inline-flex items-center"
             >
               <BrandLogo size="md" />
@@ -135,7 +135,7 @@ export default function FooterSection() {
         <div className="cr-hero-glass-copy relative z-30 mt-6 flex flex-col gap-2 border-t border-white/[0.12] pt-6 font-mono text-[11px] text-[#DCE6F2]/85 sm:flex-row sm:items-center sm:justify-between">
           <p>&copy; {year} {SITE_BRAND.name}. All rights reserved.</p>
           <p className="uppercase tracking-[0.14em]">
-            FITNESS / WELLNESS / HEALTH WEB ARCHITECTURE
+            FITNESS / WELLNESS / HEALTH WEB DESIGN
           </p>
         </div>
       </Container>

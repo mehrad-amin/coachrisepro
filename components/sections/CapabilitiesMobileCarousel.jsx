@@ -343,7 +343,7 @@ export default function CapabilitiesMobileCarousel({ items }) {
                   <div className="mt-5 space-y-3 border-t border-[#0C1622]/10 pt-4">
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#586675]">
-                        ROLE IN SYSTEM
+                        WHAT IT COVERS
                       </p>
                       <p className="mt-1 font-sans text-[13.5px] font-medium leading-[1.45] text-[#0C1622]">
                         {item.roleInSystem}
@@ -351,7 +351,7 @@ export default function CapabilitiesMobileCarousel({ items }) {
                     </div>
                     <div>
                       <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#586675]">
-                        BUSINESS OUTCOME
+                        THE RESULT
                       </p>
                       <p className="mt-1 font-sans text-[13.5px] font-medium leading-[1.45] text-[#0C1622]">
                         {item.outcome}

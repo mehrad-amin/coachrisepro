@@ -17,9 +17,9 @@ if (rawSiteUrl) {
 }
 
 const SITE_TITLE =
-  "Coach Rise | Websites for Fitness, Wellness & Health Businesses";
+  "CoachRise | Custom Websites for Fitness, Wellness & Health";
 const SITE_DESCRIPTION =
-  "Coach Rise creates custom websites for fitness coaches, personal trainers, gyms, wellness brands, and health clinics.";
+  "CoachRise builds custom websites for fitness coaches, personal trainers, gyms, wellness brands, and health clinics.";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   subsets: ["latin"],

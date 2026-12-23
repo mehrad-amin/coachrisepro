@@ -44,7 +44,7 @@ export default function Navbar() {
           {/* Brand Mark */}
           <a
             href="#top"
-            aria-label="Coach Rise home"
+            aria-label="CoachRise home"
             className="inline-flex items-center rounded-[4px] py-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cobalt-400"
           >
             <BrandLogo size="md" priority />

@@ -95,7 +95,7 @@ export default function MobileNav() {
                   <a
                     href="#top"
                     onClick={() => closeMenu(false)}
-                    aria-label="Coach Rise home"
+                    aria-label="CoachRise home"
                   >
                     <BrandLogo size="sm" />
                   </a>
@@ -112,7 +112,7 @@ export default function MobileNav() {
                 </div>
 
                 {/* Navigation Links */}
-                <nav aria-label="Mobile primary" className="mt-6">
+                <nav aria-label="Primary" className="mt-6">
                   <ul className="divide-y divide-white/[0.10] border-b border-white/[0.12]">
                     {NAV_ITEMS.map((item, idx) => (
                       <li key={item.href}>

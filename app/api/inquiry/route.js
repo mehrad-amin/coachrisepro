@@ -30,7 +30,7 @@ export async function POST(request) {
           ok: false,
           code: "RATE_LIMITED",
           message:
-            "Too many inquiries sent from this connection. Please wait a few minutes and try again.",
+            "Too many requests sent from this connection. Please wait a few minutes and try again.",
         },
         429
       );
@@ -42,7 +42,7 @@ export async function POST(request) {
         {
           ok: false,
           code: "UNSUPPORTED_MEDIA_TYPE",
-          message: "Invalid inquiry request.",
+          message: "Invalid submission request.",
         },
         415
       );
@@ -54,7 +54,7 @@ export async function POST(request) {
         {
           ok: false,
           code: "PAYLOAD_TOO_LARGE",
-          message: "Inquiry payload is too large.",
+          message: "Your message is too long. Please shorten it and try again.",
         },
         413
       );
@@ -66,7 +66,7 @@ export async function POST(request) {
         {
           ok: false,
           code: "INVALID_BODY",
-          message: "Invalid inquiry request.",
+          message: "Invalid submission request.",
         },
         400
       );
@@ -77,7 +77,7 @@ export async function POST(request) {
         {
           ok: false,
           code: "PAYLOAD_TOO_LARGE",
-          message: "Inquiry payload is too large.",
+          message: "Your message is too long. Please shorten it and try again.",
         },
         413
       );
@@ -95,7 +95,7 @@ export async function POST(request) {
         {
           ok: false,
           code: "INVALID_BODY",
-          message: "Invalid inquiry request.",
+          message: "Invalid submission request.",
         },
         400
       );
@@ -145,7 +145,7 @@ export async function POST(request) {
         ok: false,
         code: "SERVER_ERROR",
         message:
-          "Something went wrong while submitting your inquiry. Please try again in a moment.",
+          "Something went wrong while sending your request. Please try again in a moment.",
       },
       500
     );

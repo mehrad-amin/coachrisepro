@@ -160,7 +160,7 @@ export default function CapabilitiesSection() {
               <div className="mt-6 space-y-3 border-t border-[#0C1622]/10 pt-5">
                 <div>
                   <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#586675]">
-                    ROLE IN SYSTEM
+                    WHAT IT COVERS
                   </p>
                   <p className="mt-1 font-sans text-sm font-medium text-[#0C1622]">
                     {selected.roleInSystem}
@@ -169,7 +169,7 @@ export default function CapabilitiesSection() {
 
                 <div>
                   <p className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-[#586675]">
-                    BUSINESS OUTCOME
+                    THE RESULT
                   </p>
                   <p className="mt-1 font-sans text-sm font-medium text-[#0C1622]">
                     {selected.outcome}

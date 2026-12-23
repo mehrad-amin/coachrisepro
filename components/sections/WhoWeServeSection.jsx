@@ -171,7 +171,7 @@ export default function WhoWeServeSection() {
                     SECTOR {activeSector.index}
                   </span>
                   <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-white/80">
-                    CUSTOM ARCHITECTURE
+                    CUSTOM DESIGN
                   </span>
                 </div>
               </div>
